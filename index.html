@@ -1,0 +1,1637 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GOLDENGAME</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://i.pinimg.com/originals/a5/87/f6/a587f6e355dfdfaf0309ddc52d bloc967.gif');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            opacity: 0.15;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .promo-banner {
+            background: linear-gradient(90deg, #FFD700 0%, #FFA500 100%);
+            padding: 8px 0;
+            text-align: center;
+            font-size: 13px;
+            font-weight: bold;
+            color: #000;
+            overflow: hidden;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1001;
+        }
+
+        .promo-text {
+            display: inline-block;
+            white-space: nowrap;
+            animation: scrollText 20s linear infinite;
+            padding-left: 100%;
+        }
+
+        @keyframes scrollText {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(-100%);
+            }
+        }
+
+        .promo-text::before {
+            content: "🎵 ";
+            margin-right: 10px;
+        }
+
+        .promo-text::after {
+            content: " 🎁";
+            margin-left: 10px;
+        }
+
+        .header {
+            background: rgba(0, 0, 0, 0.95);
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+            position: fixed;
+            top: 37px;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            height: 50px;
+            width: auto;
+            filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.6));
+            transition: transform 0.3s;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .auth-section {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 10px 25px;
+            border: none;
+            border-radius: 5px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-login {
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+            color: #000;
+        }
+
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.4);
+        }
+
+        .btn-register {
+            background: transparent;
+            border: 2px solid #FFD700;
+            color: #FFD700;
+        }
+
+        .btn-register:hover {
+            background: #FFD700;
+            color: #000;
+            transform: translateY(-2px);
+        }
+
+        .content {
+            padding: 60px 40px;
+            text-align: center;
+            color: white;
+            margin-top: 120px;
+        }
+
+        .content h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .content p {
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.8);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Featured News Section */
+        .featured-news-section {
+            padding: 40px;
+            max-width: 1400px;
+            margin: 0 auto 40px;
+        }
+
+        .featured-news-container {
+            background: linear-gradient(135deg, rgba(20, 20, 40, 0.95), rgba(40, 20, 60, 0.95));
+            border: 3px solid #FFD700;
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 0 40px rgba(255, 215, 0, 0.4),
+                        0 0 80px rgba(255, 215, 0, 0.2),
+                        inset 0 0 40px rgba(255, 215, 0, 0.05);
+        }
+
+        .featured-news-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://i.pinimg.com/originals/a5/87/f6/a587f6e355dfdfaf0309ddc52d0bc967.gif');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.08;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .featured-badge {
+            background: linear-gradient(90deg, #FFD700, #FFA500, #FFD700);
+            background-size: 200% 100%;
+            animation: gradientShine 3s linear infinite;
+            padding: 12px 30px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .featured-badge span {
+            color: #000;
+            font-weight: bold;
+            font-size: 16px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        @keyframes gradientShine {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 200% 50%; }
+        }
+
+        .featured-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            padding: 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .featured-image {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            border: 2px solid rgba(255, 215, 0, 0.3);
+        }
+
+        .featured-image img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .featured-news-container:hover .featured-image img {
+            transform: scale(1.05);
+        }
+
+        .featured-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, transparent 50%, rgba(0,0,0,0.7));
+        }
+
+        .featured-category {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            color: #000;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 12px;
+            letter-spacing: 1px;
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.5);
+        }
+
+        .featured-text {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .featured-title {
+            font-size: 36px;
+            color: #FFD700;
+            margin-bottom: 20px;
+            line-height: 1.3;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+            font-weight: bold;
+        }
+
+        .featured-description {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+
+        .featured-meta {
+            display: flex;
+            gap: 25px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .featured-meta span {
+            color: rgba(255, 215, 0, 0.8);
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .featured-btn {
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            color: #000;
+            border: none;
+            padding: 16px 40px;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 5px 20px rgba(255, 215, 0, 0.4);
+            align-self: flex-start;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .featured-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .featured-btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .featured-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(255, 215, 0, 0.6);
+        }
+
+        .featured-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            padding: 30px 40px;
+            background: rgba(0, 0, 0, 0.3);
+            border-top: 2px solid rgba(255, 215, 0, 0.2);
+            position: relative;
+            z-index: 1;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 20px;
+            background: rgba(255, 215, 0, 0.05);
+            border-radius: 10px;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            transition: all 0.3s;
+        }
+
+        .stat-item:hover {
+            background: rgba(255, 215, 0, 0.1);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(255, 215, 0, 0.2);
+        }
+
+        .stat-number {
+            font-size: 36px;
+            font-weight: bold;
+            color: #FFD700;
+            margin-bottom: 8px;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.7);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Testimonial Section */
+        .testimonial-section {
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.9), rgba(20, 40, 20, 0.9));
+            padding: 60px 40px;
+            border-top: 3px solid #00ff00;
+            border-bottom: 3px solid #00ff00;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .testimonial-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 50% 50%, rgba(0, 255, 0, 0.03) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .testimonial-title {
+            text-align: center;
+            font-size: 42px;
+            color: #00ff00;
+            margin-bottom: 50px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            text-shadow: 0 0 20px rgba(0, 255, 0, 0.8),
+                         0 0 40px rgba(0, 255, 0, 0.5);
+            font-weight: bold;
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .testimonial-card {
+            background: rgba(0, 0, 0, 0.8);
+            border: 2px solid #00ff00;
+            border-radius: 15px;
+            padding: 25px;
+            transition: all 0.3s;
+            box-shadow: 0 5px 20px rgba(0, 255, 0, 0.2);
+            position: relative;
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: -10px;
+            left: 20px;
+            font-size: 80px;
+            color: rgba(0, 255, 0, 0.2);
+            font-family: Georgia, serif;
+            line-height: 1;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 255, 0, 0.4);
+            border-color: #FFD700;
+        }
+
+        .testimonial-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .testimonial-avatar {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #00ff00, #00cc00);
+            color: #000;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: bold;
+            box-shadow: 0 0 15px rgba(0, 255, 0, 0.5);
+        }
+
+        .testimonial-info {
+            flex: 1;
+        }
+
+        .testimonial-name {
+            color: #00ff00;
+            font-weight: bold;
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        .testimonial-stars {
+            font-size: 16px;
+            color: #FFD700;
+            letter-spacing: 2px;
+        }
+
+        .testimonial-text {
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 1.8;
+            font-size: 14px;
+            font-style: italic;
+        }
+
+        .testimonial-footer {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(0, 255, 0, 0.3);
+        }
+
+        .testimonial-footer p {
+            color: #00ff00;
+            font-size: 18px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px rgba(0, 255, 0, 0.5);
+        }
+
+        /* Footer Navigation */
+        .footer-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.95);
+            border-top: 3px solid #FFD700;
+            box-shadow: 0 -5px 30px rgba(255, 215, 0, 0.3);
+            z-index: 1000;
+            padding: 10px 0;
+        }
+
+        .footer-container {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+        }
+
+        .footer-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            text-decoration: none;
+            color: #FFD700;
+            transition: all 0.3s;
+            padding: 10px 15px;
+            border-radius: 10px;
+            flex: 1;
+            max-width: 100px;
+        }
+
+        .footer-item:hover {
+            background: rgba(255, 215, 0, 0.1);
+            transform: translateY(-3px);
+        }
+
+        .footer-item:hover .footer-icon {
+            transform: scale(1.2);
+            filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.8));
+        }
+
+        .footer-icon {
+            font-size: 28px;
+            transition: all 0.3s;
+        }
+
+        .footer-label {
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #FFD700;
+        }
+
+        /* Center Item (Daftar) - Bigger */
+        .footer-item-center {
+            position: relative;
+            margin-top: -25px;
+        }
+
+        .footer-icon-center {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 35px;
+            box-shadow: 0 5px 20px rgba(255, 215, 0, 0.5),
+                        0 0 30px rgba(255, 215, 0, 0.3);
+            border: 4px solid rgba(0, 0, 0, 0.95);
+            transition: all 0.3s;
+        }
+
+        .footer-item-center:hover .footer-icon-center {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 8px 30px rgba(255, 215, 0, 0.7),
+                        0 0 40px rgba(255, 215, 0, 0.5);
+        }
+
+        .footer-label-center {
+            font-size: 13px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #FFD700;
+            margin-top: 5px;
+        }
+
+        /* Add padding to body to prevent content hidden behind footer */
+        body {
+            padding-bottom: 90px;
+        }
+
+        .news-section {
+            padding: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .news-card {
+            background: rgba(20, 20, 40, 0.85);
+            border-radius: 15px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            border: 2px solid #FFD700;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.3),
+                        inset 0 0 20px rgba(255, 215, 0, 0.05);
+            position: relative;
+        }
+
+        .news-card::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #FFD700, #FFA500, #FFD700, #FFA500);
+            background-size: 300% 300%;
+            border-radius: 15px;
+            z-index: -1;
+            animation: gradientShift 3s ease infinite;
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .news-card:hover::before {
+            opacity: 1;
+        }
+
+        .news-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(255, 215, 0, 0.4), 
+                transparent);
+            transition: left 0.5s;
+        }
+
+        .news-card:hover::after {
+            left: 100%;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        .news-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(255, 215, 0, 0.5),
+                        0 0 30px rgba(255, 215, 0, 0.3),
+                        inset 0 0 30px rgba(255, 215, 0, 0.1);
+            border-color: #FFA500;
+        }
+
+        .news-image {
+            position: relative;
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .news-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .news-card:hover .news-image img {
+            transform: scale(1.1);
+        }
+
+        .news-source {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.95), rgba(255, 165, 0, 0.95));
+            color: #000;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 2px 10px rgba(255, 215, 0, 0.5);
+            border: 1px solid rgba(255, 215, 0, 0.8);
+        }
+
+        .news-content {
+            padding: 20px;
+        }
+
+        .news-content h3 {
+            color: #FFD700;
+            font-size: 16px;
+            margin-bottom: 10px;
+            line-height: 1.4;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+        }
+
+        .news-time {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 13px;
+        }
+
+        .news-more {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .btn-more {
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            border: 2px solid #FFD700;
+            color: #000;
+            padding: 14px 50px;
+            border-radius: 30px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 5px 20px rgba(255, 215, 0, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-more::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn-more:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-more:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(255, 215, 0, 0.6);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            overflow: auto;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            margin: 5% auto;
+            padding: 40px;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 10px;
+            width: 80%;
+            max-width: 800px;
+            color: white;
+        }
+
+        .close {
+            color: #FFD700;
+            float: right;
+            font-size: 35px;
+            font-weight: bold;
+            cursor: pointer;
+            line-height: 20px;
+        }
+
+        .close:hover {
+            color: #FFA500;
+        }
+
+        #articleContent h2 {
+            color: #FFD700;
+            margin-bottom: 20px;
+        }
+
+        #articleContent p {
+            line-height: 1.8;
+            margin-bottom: 15px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                gap: 15px;
+                padding: 15px 20px;
+            }
+
+            .auth-section {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .logo {
+                font-size: 24px;
+            }
+
+            .promo-banner {
+                font-size: 11px;
+                padding: 6px 0;
+            }
+
+            .header {
+                top: 31px;
+            }
+
+            .logo {
+                height: 35px;
+            }
+
+            .news-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-content {
+                width: 95%;
+                padding: 20px;
+                margin: 10% auto;
+            }
+
+            .featured-content {
+                grid-template-columns: 1fr;
+                gap: 20px;
+                padding: 20px;
+            }
+
+            .featured-image img {
+                height: 250px;
+            }
+
+            .featured-title {
+                font-size: 24px;
+            }
+
+            .featured-description {
+                font-size: 14px;
+            }
+
+            .featured-stats {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 15px;
+                padding: 20px;
+            }
+
+            .stat-number {
+                font-size: 28px;
+            }
+
+            .stat-label {
+                font-size: 12px;
+            }
+
+            .testimonial-title {
+                font-size: 28px;
+            }
+
+            .testimonial-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .testimonial-card {
+                padding: 20px;
+            }
+
+            .testimonial-avatar {
+                width: 40px;
+                height: 40px;
+                font-size: 20px;
+            }
+
+            .footer-container {
+                padding: 0 10px;
+            }
+
+            .footer-item {
+                padding: 8px 10px;
+                max-width: 80px;
+            }
+
+            .footer-icon {
+                font-size: 24px;
+            }
+
+            .footer-label {
+                font-size: 10px;
+            }
+
+            .footer-icon-center {
+                width: 60px;
+                height: 60px;
+                font-size: 30px;
+            }
+
+            .footer-label-center {
+                font-size: 11px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="promo-banner">
+        <div class="promo-text">PROMO SPESIAL! Daftar Sekarang & Dapatkan 1000 Koin Gratis + Bonus Harian!</div>
+    </div>
+
+    <header class="header">
+        <img src="https://i.imgur.com/3vYZQHn.png" alt="UPDATE" class="logo">
+        <div class="auth-section">
+            <button class="btn btn-login" onclick="login()">MASUK</button>
+            <button class="btn btn-register" onclick="register()">DAFTAR</button>
+        </div>
+    </header>
+
+    <div class="content">
+        <h1>Selamat Datang di GOLDENGAME</h1>
+        <p>Platform gaming terbaik dengan hadiah menarik setiap hari. Daftar sekarang dan dapatkan bonus spesial!</p>
+    </div>
+
+    <!-- Featured News / Berita Utama -->
+    <div class="featured-news-section">
+        <div class="featured-news-container">
+            <div class="featured-badge">
+                <span>🔥 BERITA UTAMA</span>
+            </div>
+            
+            <div class="featured-content">
+                <div class="featured-image">
+                    <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=800" alt="Featured News" id="featuredImg">
+                    <div class="featured-overlay"></div>
+                    <div class="featured-category">TOURNAMENT</div>
+                </div>
+                
+                <div class="featured-text">
+                    <h2 class="featured-title">MEGA TOURNAMENT 2025: Total Hadiah 1 MILIAR Rupiah!</h2>
+                    <p class="featured-description">
+                        Turnamen terbesar tahun ini akan segera dimulai! Daftarkan dirimu sekarang dan raih kesempatan memenangkan hadiah utama senilai 500 JUTA rupiah. Event ini akan berlangsung selama 1 bulan penuh dengan berbagai kategori permainan.
+                    </p>
+                    <div class="featured-meta">
+                        <span class="featured-date">📅 15 Desember 2025</span>
+                        <span class="featured-author">✍️ Admin GoldenGame</span>
+                        <span class="featured-views">👁️ 45.2K views</span>
+                    </div>
+                    <button class="featured-btn" onclick="openArticle(13)">BACA SELENGKAPNYA →</button>
+                </div>
+            </div>
+
+            <div class="featured-stats">
+                <div class="stat-item">
+                    <div class="stat-number">1M+</div>
+                    <div class="stat-label">Active Players</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">500+</div>
+                    <div class="stat-label">Daily Winners</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">Support</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">Secure</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="news-section">
+        <div class="news-grid">
+            <div class="news-card" onclick="openArticle(1)">
+                <div class="news-image">
+                    <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=400" alt="Gaming News">
+                    <div class="news-source">GameNews</div>
+                </div>
+                <div class="news-content">
+                    <h3>Update Terbaru: Fitur Baru Multiplayer Battle Royale Dirilis</h3>
+                    <p class="news-time">2 jam yang lalu</p>
+                </div>
+            </div>
+
+            <div class="news-card" onclick="openArticle(2)">
+                <div class="news-image">
+                    <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?w=400" alt="Gaming News">
+                    <div class="news-source">GoldenGame.com</div>
+                </div>
+                <div class="news-content">
+                    <h3>Turnamen Championship Dimulai Minggu Depan dengan Hadiah 100 Juta</h3>
+                    <p class="news-time">5 jam yang lalu</p>
+                </div>
+            </div>
+
+            <div class="news-card" onclick="openArticle(3)">
+                <div class="news-image">
+                    <img src="https://images.unsplash.com/photo-1538481199705-c710c4e965fc?w=400" alt="Gaming News">
+                    <div class="news-source">GameNews</div>
+                </div>
+                <div class="news-content">
+                    <h3>Tips dan Trik: Cara Mudah Mendapatkan Koin Gratis Setiap Hari</h3>
+                    <p class="news-time">8 jam yang lalu</p>
+                </div>
+            </div>
+
+            <div class="news-card" onclick="openArticle(4)">
+                <div class="news-image">
+                    <img src="https://images.unsplash.com/photo-1556056504-5c7696c4c28d?w=400" alt="Gaming News">
+                    <div class="news-source">GoldenGame.com</div>
+                </div>
+                <div class="news-content">
+                    <h3>5 Pemain Teratas Bulan Ini Raih Bonus Spesial</h3>
+                    <p class="news-time">10 jam yang lalu</p>
+                </div>
+            </div>
+
+            <div class="news-card" onclick="openArticle(5)">
+                <div class="news-image">
+                    <img src="https://images.unsplash.com/photo-1552820728-8b83bb6b773f?w=400" alt="Gaming News">
+                    <div class="news-source">GameNews</div>
+                </div>
+                <div class="news-content">
+                    <h3>Event Spesial Weekend: Bonus Double Point untuk Semua Member</h3>
+                    <p class="news-time">12 jam yang lalu</p>
+                </div>
+            </div>
+
+            <div class="news-card" onclick="openArticle(6)">
+                <div class="news-image">
+                    <img src="https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?w=400" alt="Gaming News">
+                    <div class="news-source">GoldenGame.com</div>
+                </div>
+                <div class="news-content">
+                    <h3>Panduan Lengkap: Strategi Menang dalam Game Slot Online</h3>
+                    <p class="news-time">1 hari yang lalu</p>
+                </div>
+            </div>
+
+            <div class="news-card" onclick="openArticle(7)">
+                <div class="news-image">
+                    <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=400" alt="Gaming News">
+                    <div class="news-source">GameNews</div>
+                </div>
+                <div class="news-content">
+                    <h3>Rekap Turnamen Bulanan: Inilah Para Juara yang Membawa Pulang Jutaan Rupiah</h3>
+                    <p class="news-time">1 hari yang lalu</p>
+                </div>
+            </div>
+
+            <div class="news-card" onclick="openArticle(8)">
+                <div class="news-image">
+                    <img src="https://images.unsplash.com/photo-1509198397868-475647b2a1e5?w=400" alt="Gaming News">
+                    <div class="news-source">GoldenGame.com</div>
+                </div>
+                <div class="news-content">
+                    <h3>Update Sistem: Pengalaman Bermain Lebih Cepat dan Stabil</h3>
+                    <p class="news-time">2 hari yang lalu</p>
+                </div>
+            </div>
+
+            <div class="news-card" onclick="openArticle(9)">
+                <div class="news-image">
+                    <img src="https://images.unsplash.com/photo-1614294148960-9aa740632a87?w=400" alt="Gaming News">
+                    <div class="news-source">GameNews</div>
+                </div>
+                <div class="news-content">
+                    <h3>Item Langka Baru: Koleksi Eksklusif Tersedia Minggu Ini Saja</h3>
+                    <p class="news-time">2 hari yang lalu</p>
+                </div>
+            </div>
+
+            <div class="news-card" onclick="openArticle(10)">
+                <div class="news-image">
+                    <img src="https://images.unsplash.com/photo-1571900670979-39621c3c1a5e?w=400" alt="Gaming News">
+                    <div class="news-source">GoldenGame.com</div>
+                </div>
+                <div class="news-content">
+                    <h3>Cara Cerdas Mengelola Koin: Tips dari Pro Player</h3>
+                    <p class="news-time">3 hari yang lalu</p>
+                </div>
+            </div>
+
+            <div class="news-card" onclick="openArticle(11)">
+                <div class="news-image">
+                    <img src="https://images.unsplash.com/photo-1560253023-3ec5d502959f?w=400" alt="Gaming News">
+                    <div class="news-source">GameNews</div>
+                </div>
+                <div class="news-content">
+                    <h3>Anniversary Special: Hadiah Melimpah Sepanjang Bulan Ini</h3>
+                    <p class="news-time">3 hari yang lalu</p>
+                </div>
+            </div>
+
+            <div class="news-card" onclick="openArticle(12)">
+                <div class="news-image">
+                    <img src="https://images.unsplash.com/photo-1552820728-8b83bb6b773f?w=400" alt="Gaming News">
+                    <div class="news-source">GoldenGame.com</div>
+                </div>
+                <div class="news-content">
+                    <h3>Kisah Sukses: Dari Pemula Hingga Menjadi Top Player</h3>
+                    <p class="news-time">4 hari yang lalu</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="news-more">
+            <button class="btn-more" onclick="loadMore()">BERITA LAINNYA →</button>
+        </div>
+    </div>
+
+    <!-- Testimonial Section -->
+    <div class="testimonial-section">
+        <h2 class="testimonial-title">Testimoni Member</h2>
+        
+        <div class="testimonial-grid">
+            <div class="testimonial-card">
+                <div class="testimonial-header">
+                    <div class="testimonial-avatar">A</div>
+                    <div class="testimonial-info">
+                        <div class="testimonial-name">Amran</div>
+                        <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                    </div>
+                </div>
+                <p class="testimonial-text">
+                    "Wahh,saya sangat respect! Pumpengan tidak pernah lebih dari 3 menit. Ini yang bikin saya betah main di LINESLOT88. Pelayanan CS nya juga sangat ramah dan responsif. Top Markotop!"
+                </p>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="testimonial-header">
+                    <div class="testimonial-avatar">M</div>
+                    <div class="testimonial-info">
+                        <div class="testimonial-name">Marwang Lampung</div>
+                        <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                    </div>
+                </div>
+                <p class="testimonial-text">
+                    "Situs pamer slotnya begoyakk lumayan, jadi nyaman heurin. Saya paling suka providerle, PG Soft dan Pragmatic. Yang paling penting, di sini bertepatepan kemenangan pasti dibuyer LUNAS!"
+                </p>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="testimonial-header">
+                    <div class="testimonial-avatar">S</div>
+                    <div class="testimonial-info">
+                        <div class="testimonial-name">Sumitomo</div>
+                        <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                    </div>
+                </div>
+                <p class="testimonial-text">
+                    "LINESLOT88 memang betul RTP-nya terasa lebih gacor dibanding situs lain. Baru main 1 jam sudah dapat sensational di Gates of Olympus! Deposit via e-wallet juga gampang banget. Rekomendasi!"
+                </p>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="testimonial-header">
+                    <div class="testimonial-avatar">N</div>
+                    <div class="testimonial-info">
+                        <div class="testimonial-name">Niko</div>
+                        <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                    </div>
+                </div>
+                <p class="testimonial-text">
+                    "Serius keamanannya sangat bagus. Saya tidak pernah khawatir data saya bocor. Selain itu, aplikasi mobilenya juga ringan dan tidak lag saat dimainkan. Main sambil rebahan jadi makin seru!"
+                </p>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="testimonial-header">
+                    <div class="testimonial-avatar">B</div>
+                    <div class="testimonial-info">
+                        <div class="testimonial-name">Bagus</div>
+                        <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                    </div>
+                </div>
+                <p class="testimonial-text">
+                    "Awalnya ragu, tapi setelah coba deposit kecil, ternyata langsung dapat Bonus New Member 100%! Akunn turnover nya juga tidak ribet. Sekarang LINESLOT88 jadi situs andalan saya."
+                </p>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="testimonial-header">
+                    <div class="testimonial-avatar">A</div>
+                    <div class="testimonial-info">
+                        <div class="testimonial-name">Adi Bandung</div>
+                        <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                    </div>
+                </div>
+                <p class="testimonial-text">
+                    "Setiap ikut event turnamentnya, hadiahnya besar-besar! Withdrawal bakal permain gurus 3, tapi paling dapat hadiah hiburan. Situs ini sih emba, aman memberikan apresiasi ke member setianya."
+                </p>
+            </div>
+        </div>
+
+        <div class="testimonial-footer">
+            <p>GOLDENGAME - 2025</p>
+        </div>
+    </div>
+
+    <!-- Footer Navigation -->
+    <footer class="footer-nav">
+        <div class="footer-container">
+            <a href="#promo" class="footer-item" onclick="goToPromo(event)">
+                <div class="footer-icon">🎁</div>
+                <span class="footer-label">Promo</span>
+            </a>
+            
+            <a href="#login" class="footer-item" onclick="goToLogin(event)">
+                <div class="footer-icon">🔐</div>
+                <span class="footer-label">Login</span>
+            </a>
+            
+            <a href="#home" class="footer-item footer-item-center" onclick="goToHome(event)">
+                <div class="footer-icon-center">🏠</div>
+                <span class="footer-label-center">Daftar</span>
+            </a>
+            
+            <a href="#whatsapp" class="footer-item" onclick="goToWhatsApp(event)">
+                <div class="footer-icon">💬</div>
+                <span class="footer-label">Whatsapp</span>
+            </a>
+            
+            <a href="#livechat" class="footer-item" onclick="goToLiveChat(event)">
+                <div class="footer-icon">💭</div>
+                <span class="footer-label">Live Chat</span>
+            </a>
+        </div>
+    </footer>
+
+    <!-- Modal Artikel -->
+    <div id="articleModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeArticle()">&times;</span>
+            <div id="articleContent"></div>
+        </div>
+    </div>
+
+    <script>
+        const articles = {
+            13: {
+                title: "MEGA TOURNAMENT 2025: Total Hadiah 1 MILIAR Rupiah!",
+                content: `
+                    <h2>MEGA TOURNAMENT 2025: Total Hadiah 1 MILIAR Rupiah!</h2>
+                    <p><strong>🎮 EVENT TERBESAR TAHUN INI!</strong></p>
+                    <p>GOLDENGAME dengan bangga mempersembahkan <strong>MEGA TOURNAMENT 2025</strong> - turnamen gaming terbesar dengan total hadiah mencapai <strong>1 MILIAR RUPIAH!</strong></p>
+                    
+                    <p><strong>💰 STRUKTUR HADIAH:</strong></p>
+                    <p>🏆 <strong>Juara 1:</strong> Rp 500.000.000 + Trophy Emas + Title "Legend"<br>
+                    🥈 <strong>Juara 2:</strong> Rp 250.000.000 + Trophy Perak + Title "Master"<br>
+                    🥉 <strong>Juara 3:</strong> Rp 100.000.000 + Trophy Perunggu + Title "Expert"<br>
+                    🎖️ <strong>Top 10:</strong> Rp 15.000.000 masing-masing<br>
+                    🎁 <strong>Top 50:</strong> Hadiah menarik senilai jutaan rupiah</p>
+                    
+                    <p><strong>🎯 KATEGORI TOURNAMENT:</strong></p>
+                    <p>1. <strong>Battle Royale Championship</strong> - 1000 players, last one standing<br>
+                    2. <strong>Slot Master Challenge</strong> - Highest multiplier wins<br>
+                    3. <strong>Team Deathmatch</strong> - 5v5 tactical combat<br>
+                    4. <strong>Speed Run Contest</strong> - Complete missions fastest<br>
+                    5. <strong>Lucky Jackpot Race</strong> - Most jackpots in 24 hours</p>
+                    
+                    <p><strong>📅 TIMELINE:</strong></p>
+                    <p>• <strong>Pendaftaran:</strong> 13-20 Desember 2025<br>
+                    • <strong>Kualifikasi:</strong> 21-25 Desember 2025<br>
+                    • <strong>Semifinal:</strong> 26-28 Desember 2025<br>
+                    • <strong>Grand Final:</strong> 31 Desember 2025 (Live Stream!)</p>
+                    
+                    <p><strong>✅ SYARAT & KETENTUAN:</strong></p>
+                    <p>✓ Member aktif GOLDENGAME minimal 1 bulan<br>
+                    ✓ Level account minimal 20<br>
+                    ✓ Verified account dengan dokumen lengkap<br>
+                    ✓ Fair play - no cheating/bot<br>
+                    ✓ Pendaftaran GRATIS!</p>
+                    
+                    <p><strong>🎁 BONUS TAMBAHAN:</strong></p>
+                    <p>• Semua peserta mendapat 50.000 koin gratis<br>
+                    • Exclusive tournament skin & avatar<br>
+                    • Double XP selama tournament<br>
+                    • VIP lounge access<br>
+                    • Meet & greet dengan pro players</p>
+                    
+                    <p><strong>📺 LIVE STREAMING:</strong></p>
+                    <p>Grand Final akan disiarkan LIVE di YouTube, Twitch, dan Facebook dengan commentator profesional. Jadilah saksi sejarah lahirnya juara baru!</p>
+                    
+                    <p><strong>🚀 CARA DAFTAR:</strong></p>
+                    <p>1. Login ke akun GOLDENGAME kamu<br>
+                    2. Klik menu "Tournament"<br>
+                    3. Pilih "MEGA TOURNAMENT 2025"<br>
+                    4. Klik "Register Now"<br>
+                    5. Konfirmasi pendaftaran</p>
+                    
+                    <p>⏰ <strong>JANGAN SAMPAI KETINGGALAN!</strong> Kuota terbatas hanya 10.000 peserta. First come, first served!</p>
+                    
+                    <p>Ini adalah kesempatan EMAS untuk mengubah hidupmu! Daftar sekarang dan buktikan bahwa kamu adalah yang terbaik!</p>
+                    
+                    <p><strong>💪 SEE YOU AT THE BATTLEFIELD, CHAMPION!</strong></p>
+                `
+            },
+            1: {
+                title: "Update Terbaru: Fitur Baru Multiplayer Battle Royale Dirilis",
+                content: `
+                    <h2>Update Terbaru: Fitur Baru Multiplayer Battle Royale Dirilis</h2>
+                    <p><strong>GOLDENGAME</strong> - Kabar gembira untuk para gamers! Kami dengan bangga mengumumkan peluncuran fitur terbaru Multiplayer Battle Royale yang telah ditunggu-tunggu.</p>
+                    <p>Fitur baru ini menghadirkan pengalaman bermain yang lebih seru dengan sistem pertarungan 100 pemain dalam satu arena. Setiap pemain akan berjuang untuk menjadi yang terakhir bertahan hidup.</p>
+                    <p><strong>Fitur Utama:</strong></p>
+                    <p>• Mode Battle Royale dengan 100 pemain<br>
+                    • Map baru dengan ukuran 5x lebih besar<br>
+                    • Sistem senjata dan item yang lebih variatif<br>
+                    • Hadiah khusus untuk Top 10 pemain setiap season<br>
+                    • Voice chat untuk berkomunikasi dengan tim</p>
+                    <p>Jangan lewatkan kesempatan untuk menjadi juara pertama di mode baru ini. Daftar sekarang dan raih kemenangan!</p>
+                `
+            },
+            2: {
+                title: "Turnamen Championship Dimulai Minggu Depan",
+                content: `
+                    <h2>Turnamen Championship Dimulai Minggu Depan dengan Hadiah 100 Juta</h2>
+                    <p><strong>GOLDENGAME Championship 2025</strong> akan segera dimulai minggu depan dengan total hadiah mencapai 100 juta rupiah!</p>
+                    <p>Turnamen ini terbuka untuk semua member GOLDENGAME yang telah terdaftar minimal 1 bulan. Pendaftaran dibuka mulai hari ini hingga 3 hari sebelum turnamen dimulai.</p>
+                    <p><strong>Detail Turnamen:</strong></p>
+                    <p>• Hadiah Juara 1: Rp 50.000.000<br>
+                    • Hadiah Juara 2: Rp 30.000.000<br>
+                    • Hadiah Juara 3: Rp 20.000.000<br>
+                    • Format: Single Elimination<br>
+                    • Durasi: 3 hari penuh</p>
+                    <p>Buruan daftar dan tunjukkan kemampuan terbaikmu! Siapa tahu kamu adalah juara berikutnya.</p>
+                `
+            },
+            3: {
+                title: "Tips dan Trik: Cara Mudah Mendapatkan Koin Gratis",
+                content: `
+                    <h2>Tips dan Trik: Cara Mudah Mendapatkan Koin Gratis Setiap Hari</h2>
+                    <p>Ingin mendapatkan koin gratis di GOLDENGAME? Simak tips dan trik berikut ini!</p>
+                    <p><strong>1. Login Harian</strong><br>
+                    Jangan lupa untuk login setiap hari. Kamu akan mendapatkan bonus login yang semakin besar seiring streak harian yang kamu capai.</p>
+                    <p><strong>2. Selesaikan Daily Quest</strong><br>
+                    Setiap hari ada quest baru yang bisa kamu selesaikan. Reward-nya lumayan lho!</p>
+                    <p><strong>3. Ikuti Event Weekend</strong><br>
+                    Setiap weekend ada event spesial dengan hadiah koin yang berlimpah.</p>
+                    <p><strong>4. Ajak Teman</strong><br>
+                    Dapatkan bonus referral dengan mengajak teman untuk bergabung. Semakin banyak teman yang kamu ajak, semakin banyak bonus yang kamu dapat!</p>
+                    <p><strong>5. Ikuti Turnamen Gratis</strong><br>
+                    Ada turnamen gratis setiap minggu dengan hadiah koin jutaan. Gratis tanpa biaya pendaftaran!</p>
+                `
+            },
+            4: {
+                title: "5 Pemain Teratas Bulan Ini Raih Bonus Spesial",
+                content: `
+                    <h2>5 Pemain Teratas Bulan Ini Raih Bonus Spesial</h2>
+                    <p>Selamat kepada 5 pemain teratas di leaderboard bulan ini yang berhasil meraih bonus spesial dari GOLDENGAME!</p>
+                    <p><strong>Top 5 Players:</strong></p>
+                    <p>1. <strong>DragonKing</strong> - 15.500 poin<br>
+                    2. <strong>PhoenixRise</strong> - 14.200 poin<br>
+                    3. <strong>ShadowNinja</strong> - 13.800 poin<br>
+                    4. <strong>GoldenEagle</strong> - 12.900 poin<br>
+                    5. <strong>ThunderBolt</strong> - 12.100 poin</p>
+                    <p>Mereka akan mendapatkan bonus koin, item eksklusif, dan akses ke event VIP khusus bulan depan.</p>
+                    <p>Jangan menyerah! Bulan depan bisa jadi giliran kamu yang masuk ke top 5. Terus bermain dan tingkatkan skill-mu!</p>
+                `
+            },
+            5: {
+                title: "Event Spesial Weekend: Bonus Double Point",
+                content: `
+                    <h2>Event Spesial Weekend: Bonus Double Point untuk Semua Member</h2>
+                    <p>Hore! Weekend ini GOLDENGAME mengadakan event spesial <strong>DOUBLE POINT</strong> untuk semua member!</p>
+                    <p><strong>Detail Event:</strong></p>
+                    <p>• Berlaku: Sabtu-Minggu, 09:00 - 23:59<br>
+                    • Bonus: 2x point untuk setiap game<br>
+                    • Berlaku untuk semua jenis permainan<br>
+                    • Tidak ada minimum bet</p>
+                    <p><strong>Cara Ikutan:</strong><br>
+                    Cukup login dan mainkan game favoritmu. Poin akan otomatis dikalikan 2x!</p>
+                    <p>Ini adalah kesempatan emas untuk naik ke leaderboard dengan cepat. Jangan sampai kelewatan ya!</p>
+                    <p>Ajak teman-temanmu untuk ikutan juga. Semakin seru kalau main bareng!</p>
+                `
+            },
+            6: {
+                title: "Panduan Lengkap: Strategi Menang dalam Game Slot Online",
+                content: `
+                    <h2>Panduan Lengkap: Strategi Menang dalam Game Slot Online</h2>
+                    <p>Ingin meningkatkan peluang menang di game slot? Berikut adalah panduan lengkap yang bisa kamu ikuti!</p>
+                    <p><strong>1. Pilih Slot dengan RTP Tinggi</strong><br>
+                    RTP (Return to Player) adalah persentase pembayaran kembali kepada pemain. Pilih slot dengan RTP di atas 96% untuk peluang menang yang lebih besar.</p>
+                    <p><strong>2. Manfaatkan Free Spins</strong><br>
+                    Jangan lewatkan bonus free spins yang sering ditawarkan. Ini adalah kesempatan untuk bermain tanpa risiko.</p>
+                    <p><strong>3. Atur Budget dengan Bijak</strong><br>
+                    Tentukan budget harian dan patuhi limit tersebut. Jangan terbawa emosi saat bermain.</p>
+                    <p><strong>4. Pahami Volatilitas Slot</strong><br>
+                    Slot dengan volatilitas rendah memberikan kemenangan kecil tapi sering. Slot volatilitas tinggi memberikan kemenangan besar tapi jarang.</p>
+                    <p><strong>5. Manfaatkan Bonus dan Promo</strong><br>
+                    Selalu cek halaman promo untuk mendapatkan bonus tambahan yang bisa meningkatkan modal bermainmu.</p>
+                    <p>Selamat bermain dan semoga beruntung!</p>
+                `
+            },
+            7: {
+                title: "Rekap Turnamen Bulanan: Inilah Para Juara",
+                content: `
+                    <h2>Rekap Turnamen Bulanan: Inilah Para Juara yang Membawa Pulang Jutaan Rupiah</h2>
+                    <p>Turnamen bulanan GOLDENGAME telah berakhir dengan meriah! Berikut adalah para juara yang berhasil membawa pulang hadiah fantastis.</p>
+                    <p><strong>Kategori Battle Royale:</strong></p>
+                    <p>🥇 Juara 1: <strong>NightHawk</strong> - Rp 25.000.000<br>
+                    🥈 Juara 2: <strong>StormRider</strong> - Rp 15.000.000<br>
+                    🥉 Juara 3: <strong>FirePhoenix</strong> - Rp 10.000.000</p>
+                    <p><strong>Kategori Slot Tournament:</strong></p>
+                    <p>🥇 Juara 1: <strong>LuckyKing</strong> - Rp 20.000.000<br>
+                    🥈 Juara 2: <strong>GoldenSpin</strong> - Rp 12.000.000<br>
+                    🥉 Juara 3: <strong>MegaWin</strong> - Rp 8.000.000</p>
+                    <p>Total hadiah yang dibagikan mencapai <strong>Rp 150.000.000</strong>! Turnamen bulan depan akan lebih besar lagi dengan total hadiah Rp 200 juta!</p>
+                    <p>Jangan lewatkan kesempatan menjadi juara berikutnya. Daftar sekarang!</p>
+                `
+            },
+            8: {
+                title: "Update Sistem: Pengalaman Bermain Lebih Cepat",
+                content: `
+                    <h2>Update Sistem: Pengalaman Bermain Lebih Cepat dan Stabil</h2>
+                    <p>Tim teknis GOLDENGAME telah berhasil menyelesaikan update sistem terbesar tahun ini!</p>
+                    <p><strong>Peningkatan yang Dilakukan:</strong></p>
+                    <p>• Loading game 50% lebih cepat<br>
+                    • Server capacity ditingkatkan 3x lipat<br>
+                    • Bug fixing lebih dari 100 issues<br>
+                    • UI/UX lebih responsive dan smooth<br>
+                    • Anti-lag system untuk koneksi lebih stabil</p>
+                    <p><strong>Fitur Baru:</strong></p>
+                    <p>✨ Quick Play - Langsung main tanpa loading lama<br>
+                    ✨ Auto-save progress setiap 30 detik<br>
+                    ✨ Cloud sync untuk bermain di berbagai device<br>
+                    ✨ Enhanced graphics dengan FPS lebih tinggi</p>
+                    <p>Update ini sudah aktif untuk semua pengguna. Tidak perlu download atau install apapun!</p>
+                    <p>Selamat menikmati pengalaman bermain yang lebih baik!</p>
+                `
+            },
+            9: {
+                title: "Item Langka Baru: Koleksi Eksklusif",
+                content: `
+                    <h2>Item Langka Baru: Koleksi Eksklusif Tersedia Minggu Ini Saja</h2>
+                    <p>Kabar gembira! GOLDENGAME meluncurkan koleksi item langka eksklusif yang hanya tersedia minggu ini!</p>
+                    <p><strong>Item Eksklusif yang Tersedia:</strong></p>
+                    <p>⚔️ <strong>Golden Sword</strong> - Damage +50%, Critical Hit +30%<br>
+                    🛡️ <strong>Diamond Shield</strong> - Defense +60%, HP Regen +20%<br>
+                    👑 <strong>Crown of Victory</strong> - All Stats +25%<br>
+                    💎 <strong>Mystic Gem</strong> - Bonus Coins +100%<br>
+                    🎯 <strong>Legendary Skin</strong> - Exclusive appearance</p>
+                    <p><strong>Cara Mendapatkan:</strong></p>
+                    <p>1. Beli langsung dengan koin (harga spesial 50% OFF)<br>
+                    2. Dapatkan dari Lucky Box event<br>
+                    3. Reward untuk top 50 players di leaderboard<br>
+                    4. Complete special quest chain</p>
+                    <p>⏰ <strong>Penawaran berlaku hingga:</strong> 7 hari lagi!</p>
+                    <p>Jangan sampai menyesal! Item ini tidak akan tersedia lagi setelah periode promo berakhir.</p>
+                `
+            },
+            10: {
+                title: "Cara Cerdas Mengelola Koin",
+                content: `
+                    <h2>Cara Cerdas Mengelola Koin: Tips dari Pro Player</h2>
+                    <p>Belajar dari para pro player tentang cara mengelola koin dengan bijak untuk maksimalkan profit!</p>
+                    <p><strong>1. Jangan All-In</strong><br>
+                    Pro player tidak pernah mempertaruhkan semua koin dalam satu game. Bagi koin menjadi beberapa bagian untuk diversifikasi risiko.</p>
+                    <p><strong>2. Set Daily Target</strong><br>
+                    Tentukan target harian yang realistis. Misalnya naik 20% per hari. Jika sudah tercapai, stop dan nikmati hasilnya.</p>
+                    <p><strong>3. Know When to Stop</strong><br>
+                    Jika sudah loss 3x berturut-turut, lebih baik berhenti dulu. Jangan kejar kekalahan dengan emosi.</p>
+                    <p><strong>4. Invest in Skills</strong><br>
+                    Gunakan sebagian koin untuk upgrade skills dan items yang meningkatkan win rate jangka panjang.</p>
+                    <p><strong>5. Join Community</strong><br>
+                    Bergabung dengan komunitas untuk dapat tips dan strategi dari player lain.</p>
+                    <p><strong>6. Track Your Progress</strong><br>
+                    Catat semua aktivitas bermain untuk evaluasi strategi mana yang paling efektif.</p>
+                    <p>Ingat: <em>"Slow and steady wins the race"</em> - Konsisten lebih penting daripada instan!</p>
+                `
+            },
+            11: {
+                title: "Anniversary Special: Hadiah Melimpah",
+                content: `
+                    <h2>Anniversary Special: Hadiah Melimpah Sepanjang Bulan Ini</h2>
+                    <p>🎉 GOLDENGAME merayakan anniversary tahun ini dengan hadiah SUPER BESAR sepanjang bulan!</p>
+                    <p><strong>Program Anniversary:</strong></p>
+                    <p>🎁 <strong>Week 1:</strong> Login Bonus 10.000 koin/hari<br>
+                    🎁 <strong>Week 2:</strong> Double Points semua game<br>
+                    🎁 <strong>Week 3:</strong> Free spin Lucky Wheel setiap 2 jam<br>
+                    🎁 <strong>Week 4:</strong> Grand Prize Draw total Rp 500 JUTA!</p>
+                    <p><strong>Special Event:</strong></p>
+                    <p>📅 <strong>Anniversary Mega Tournament</strong><br>
+                    Hadiah Total: Rp 300.000.000<br>
+                    Hadiah Utama: Rp 100.000.000 + iPhone 16 Pro Max<br>
+                    Pendaftaran: GRATIS untuk semua member!</p>
+                    <p><strong>Bonus Tambahan:</strong></p>
+                    <p>• Cashback 50% setiap deposit<br>
+                    • Mystery box gratis setiap hari<br>
+                    • Exclusive avatar dan title permanent<br>
+                    • VIP membership upgrade gratis 1 bulan</p>
+                    <p>Ini adalah perayaan terbesar tahun ini! Jangan sampai ketinggalan momen spesial ini!</p>
+                `
+            },
+            12: {
+                title: "Kisah Sukses: Dari Pemula Hingga Top Player",
+                content: `
+                    <h2>Kisah Sukses: Dari Pemula Hingga Menjadi Top Player</h2>
+                    <p>Inspiratif! Ini adalah kisah <strong>RizkiGaming</strong> yang berhasil menjadi top player hanya dalam 6 bulan.</p>
+                    <p><strong>Awal Perjalanan</strong><br>
+                    Rizki memulai perjalanannya di GOLDENGAME 6 bulan lalu dengan modal kecil hanya 50.000 koin. Dia adalah pemain baru yang tidak tahu apa-apa tentang strategi gaming.</p>
+                    <p><strong>Proses Belajar</strong><br>
+                    "Saya belajar dari YouTube, forum, dan bertanya ke player senior. Saya juga sering nonton live streaming pro player untuk belajar strategi mereka," ujar Rizki.</p>
+                    <p><strong>Turning Point</strong><br>
+                    Bulan ke-3 adalah turning point. Rizki mulai konsisten menang dan masuk ke top 100 leaderboard. Dia fokus pada 2-3 game favorit saja dan master semua strategi.</p>
+                    <p><strong>Pencapaian Saat Ini</strong><br>
+                    • Ranking #3 di leaderboard global<br>
+                    • Total earnings: Rp 85.000.000<br>
+                    • Win rate: 78%<br>
+                    • Follower: 15.000+</p>
+                    <p><strong>Pesan untuk Pemula</strong><br>
+                    "Jangan menyerah! Setiap pro player pernah jadi pemula. Kunci sukses adalah konsisten belajar, sabar, dan tidak terburu-buru. Trust the process!"</p>
+                    <p>Siapa tahu kamu adalah top player berikutnya! 🌟</p>
+                `
+            }
+        };
+
+        function openArticle(id) {
+            const modal = document.getElementById('articleModal');
+            const content = document.getElementById('articleContent');
+            content.innerHTML = articles[id].content;
+            modal.style.display = 'block';
+        }
+
+        function closeArticle() {
+            document.getElementById('articleModal').style.display = 'none';
+        }
+
+        function loadMore() {
+            alert('Memuat lebih banyak berita...');
+        }
+
+        function login() {
+            alert('Halaman login akan segera dibuka!');
+        }
+
+        function register() {
+            alert('Halaman pendaftaran akan segera dibuka!');
+        }
+
+        function goToPromo(e) {
+            e.preventDefault();
+            alert('Menuju halaman Promo...');
+            // window.location.href = '/promo';
+        }
+
+        function goToLogin(e) {
+            e.preventDefault();
+            alert('Menuju halaman Login...');
+            // window.location.href = '/login';
+        }
+
+        function goToHome(e) {
+            e.preventDefault();
+            alert('Menuju halaman Pendaftaran...');
+            // window.location.href = '/register';
+        }
+
+        function goToWhatsApp(e) {
+            e.preventDefault();
+            // Ganti dengan nomor WhatsApp Anda
+            window.open('https://wa.me/6281234567890?text=Halo,%20saya%20ingin%20bertanya%20tentang%20GOLDENGAME', '_blank');
+        }
+
+        function goToLiveChat(e) {
+            e.preventDefault();
+            alert('Membuka Live Chat...');
+            // Tambahkan script live chat di sini
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('articleModal');
+            if (event.target == modal) {
+                modal.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
